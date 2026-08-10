@@ -1,0 +1,167 @@
+/* Custom Golf App Styling */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  --golf-green: #064e3b;
+  --golf-emerald: #059669;
+  --golf-gold: #d97706;
+  --golf-fairway: #10b981;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0b1320;
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Golf Score Indicators */
+.score-circle {
+  /* Birdie: Red single circle */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 9999px;
+  border: 2px solid #ef4444;
+  color: #ef4444;
+  font-weight: 700;
+}
+
+.score-double-circle {
+  /* Eagle: Red double circle */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 9999px;
+  border: 2px solid #f59e0b;
+  box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #f59e0b;
+  color: #f59e0b;
+  font-weight: 800;
+}
+
+.score-square {
+  /* Bogey: Blue single square */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #3b82f6;
+  color: #60a5fa;
+  font-weight: 700;
+}
+
+.score-double-square {
+  /* Double Bogey+: Blue double square */
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 2px solid #8b5cf6;
+  box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #8b5cf6;
+  color: #a78bfa;
+  font-weight: 800;
+}
+
+.score-par {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+/* Stroke dots */
+.stroke-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #f59e0b;
+  display: inline-block;
+  margin: 0 1px;
+}
+
+/* Custom Scrollbar for Scorecard Tables */
+.scorecard-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.scorecard-scroll::-webkit-scrollbar-track {
+  background: #1e293b;
+  border-radius: 4px;
+}
+
+.scorecard-scroll::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+
+.scorecard-scroll::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Glassmorphism Cards */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-gold {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.15) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.glass-panel-green {
+  background: linear-gradient(135deg, rgba(5, 150, 105, 0.15) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* Match play status bar */
+.match-bar-hole {
+  transition: all 0.2s ease-in-out;
+}
+
+.match-bar-hole:hover {
+  transform: translateY(-2px);
+}
+
+/* Print Stylesheet */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-scorecard {
+    display: block !important;
+    color: #000000 !important;
+  }
+  .glass-panel {
+    background: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    color: #000000 !important;
+  }
+}
